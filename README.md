@@ -1,14 +1,14 @@
 # Asymmetric One-to-Two-Player Lift for Chromatic Memory of ω-Regular Objectives
 
 **Author:** Linh V. H. Le  
-**Informal Exposition (AI-Generated):** [`NOTE.md`](NOTE.md)  
+**Informal Exposition (AI-Generated):** [`NOTE.pdf` / `NOTE.md`](NOTE.md)  
 **Lean 4 Problem Statements (70 lines):** [`CasaresOhlmann/Statement.lean`](CasaresOhlmann/Statement.lean)  
 **Lean 4 Proofs:** [`CasaresOhlmann/Proof.lean`](CasaresOhlmann/Proof.lean) (`leanprover/lean4:v4.33.1`, Mathlib `v4.33.1`)  
 **Standalone Verification Script:** [`scripts/verify_parity_games.py`](scripts/verify_parity_games.py)
 
 ## Overview
 
-> **Author & AI Disclosure:** The author has no mathematics background. Both the mathematical proof search and the informal exposition (`NOTE.md`) were generated using AI tools and mechanically verified against the concise 70-line formal problem specification in Lean 4 (`CasaresOhlmann/Statement.lean`).
+> **Author & AI Disclosure:** The author is not a professional mathematician. Both the mathematical proof search and the informal exposition (`NOTE.md`) were developed using AI tools and mechanically verified against the concise 70-line formal problem specification in Lean 4 (`CasaresOhlmann/Statement.lean`).
 
 This repository contains a self-contained mathematical note (`NOTE.md`), a standalone verification script, and a machine-checked Lean 4 formalization resolving:
 1. **Conjecture 9.1.2(1) & (2) of Pierre Vandenhove** (*Strategy complexity of zero-sum games on graphs*, PhD Thesis, 2023, p. 236) in the **affirmative (`TRUE`)**: for every ω-regular objective $W \subseteq \Sigma^\omega$ and finite chromatic memory structure $\mathcal{M}$, if $\mathcal{M}$ suffices uniformly for Eve over finite one-player arenas, then $\mathcal{M}$ suffices uniformly for Eve over all two-player arenas (`CasaresOhlmann250205840Q2.vandenhoveConj912_of_co24`).
