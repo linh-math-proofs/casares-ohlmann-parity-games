@@ -9,7 +9,6 @@
 
 ## Overview
 
-> **Author & AI Disclosure:** The author is not a professional mathematician. Both the mathematical proof search and the exposition (`NOTE.pdf` / `NOTE.md`) were developed using AI tools and mechanically verified against the concise 70-line formal problem specification in Lean 4 (`CasaresOhlmann/Statement.lean`).
 
 This repository contains a self-contained mathematical note (`NOTE.md`), a standalone verification script, and a machine-checked Lean 4 formalization resolving:
 1. **Conjecture 9.1.2(1) & (2) of Pierre Vandenhove** (*Strategy complexity of zero-sum games on graphs*, PhD Thesis, 2023, p. 236) in the **affirmative (`TRUE`)**: for every ω-regular objective $W \subseteq \Sigma^\omega$ and finite chromatic memory structure $\mathcal{M}$, if $\mathcal{M}$ suffices uniformly for Eve over finite one-player arenas, then $\mathcal{M}$ suffices uniformly for Eve over all two-player arenas (`CasaresOhlmann250205840Q2.vandenhoveConj912_of_co24`).
