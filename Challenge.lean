@@ -68,5 +68,7 @@ def CasaresOhlmannQuestion2 : Prop :=
     (∃ M : ChromaticMem k nSig, ∀ nV (G : FinArena nV nSig), (∀ v, G.isEve v = true) → M.SufficesOn G W) ∧
     ¬ (∃ M : ChromaticMem k nSig, ∀ nV (G : FinArena nV nSig), M.SufficesOn G W)
 
+theorem vandenhoveConj912_of_co24 (hCO24 : CO24PositionalLift) : VandenhoveConj912 := by sorry
+theorem not_casaresOhlmannQuestion2_of_co24 (hCO24 : CO24PositionalLift) : ¬ CasaresOhlmannQuestion2 := by sorry
 
 end CasaresOhlmann250205840Q2

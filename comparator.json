@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "definition_names": [],
+  "theorem_names": [
+    "CasaresOhlmann250205840Q2.vandenhoveConj912_of_co24",
+    "CasaresOhlmann250205840Q2.not_casaresOhlmannQuestion2_of_co24"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

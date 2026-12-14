@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Asymmetric Lift for Chromatic Memory of ω-Regular Objectives"
+  description: "Let W subset Σ^ω be an ω-regular objective over a finite alphabet Σ and let M = (M, m_0, χ) be a finite chromatic memory structure. We prove that if M suffices to play uniformly optimally for Eve over all finite ε-free one-player (Eve) arenas, then M suffices uniformly for Eve over all two-player arenas of arbitrary cardinality, with ε-edges allowed (Theorem A). This settles Conjecture 9.1.2(1) and the fixed-M finite-to-infinite Conjecture 9.1.2(2) of Vandenhove (2023) in the affirmative, and answers Question 2 of Casares and Ohlmann (arXiv:2502.05840v4; Question 3 in ICALP 2025) in the negative under uniform chromatic memory: every ω-regular objective has the same chromatic memory over one-player Eve-arenas as over arbitrary two-player arenas. Rather than encoding all memory states simultaneously into M x Σ, we adjoin a priority-0 reset colour # to m_0 and contract excursions from a single memory fiber τ^(-1)(m) into a two-player macro-game over finite transition-priority cycle profiles and infinite-tail acceptance sets, reducing the k-state lift to the k = 1 positional lift of Casares and Ohlmann (TheoretiCS 2026) one memory state at a time."
+  authors:
+    - "Linh V. H. Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Linh V. H. Le"
+
+classification:
+  arxiv: ["cs.LO", "cs.FL", "cs.GT", "math.LO"]
+  msc2020: ["03D05", "91A43", "68Q45"]
+
+sources:
+  - title: "The Asymmetric Lift for Chromatic Memory of ω-Regular Objectives"
+    authors:
+      - "Linh V. H. Le"
+    id: "url:https://github.com/linh-math-proofs/casares-ohlmann-parity-games"
+    type: "original-proof"
+    location: "https://github.com/linh-math-proofs/casares-ohlmann-parity-games/blob/main/NOTE.pdf"
+    relationship: "other"
+    note: "Accompanying self-contained mathematical note NOTE.pdf at repository root."
+    license: "Apache-2.0"
+  - title: "The memory of ω-regular and BC(Σ_2^0) objectives"
+    authors:
+      - "Antonio Casares"
+      - "Pierre Ohlmann"
+    id: "arxiv:2502.05840"
+    type: "paper"
+    location: "https://arxiv.org/abs/2502.05840"
+    relationship: "background"
+    note: "Question 2 in Section 5 of arXiv:2502.05840v4 (numbered Question 3 in ICALP 2025, LIPIcs 334, Art. 149) asks whether there is an ω-regular objective with chromatic memory k over one-player Eve-arenas and chromatic memory k' > k over arbitrary two-player arenas; see also Pierre Vandenhove (PhD Thesis, 2023, Conjecture 9.1.2, p. 236). Answered in the negative under uniform chromatic memory."
+    license: "unknown"
+
+related_formalizations: []
+
+status:
+  scope: "Proves both CasaresOhlmann250205840Q2.vandenhoveConj912_of_co24 (CO24PositionalLift -> VandenhoveConj912) and CasaresOhlmann250205840Q2.not_casaresOhlmannQuestion2_of_co24 (CO24PositionalLift -> ¬ CasaresOhlmannQuestion2) over finite ε-free arenas on a finite alphabet, taking the published k = 1 positional lift of Casares and Ohlmann (TheoretiCS 2026 / arXiv:2401.15384, Theorem 3.3) as an explicit theorem hypothesis CO24PositionalLift rather than a Lean axiom. Checked using only standard Lean axioms (propext, Quot.sound, Classical.choice)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini (Google DeepMind)"
+        - "Claude (Anthropic)"
+      framework: "AI-assisted theorem proving and Lean 4 formalization"
+      tool_setup: "AI-assisted proof search, computational verification, and Lean 4 formalization verified with lake build, leanchecker, and Comparator."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "AI-assisted mathematical proof search, computational verification, and Lean 4 formalization verified with lake build, leanchecker, and Comparator (--paranoid) using only standard axioms."
+
+fidelity:
+  divergences: "Formalizes the finite ε-free two-player lift (Vandenhove's Conjecture 9.1.2(1) and the uniform arena-independent reading of Casares-Ohlmann Question 2) relative to the published k = 1 positional lift CO24PositionalLift stated as an explicit hypothesis. The accompanying note additionally establishes the arbitrary-cardinality ε-arena lift (Vandenhove's fixed-M Conjecture 9.1.2(2)), the infinite-alphabet quotient reduction, and the pointed per-game-update discussion in Section 1."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Linh V. H. Le"
+  notes: "Audited against the source problem statement and checked by Comparator."
+
+alignment:
+  namespace: "CasaresOhlmann250205840Q2"
+  statements:
+    - source: "The Asymmetric Lift for Chromatic Memory of ω-Regular Objectives"
+      lean: "CasaresOhlmann250205840Q2.vandenhoveConj912_of_co24"
+      module: "Challenge"
+      status: "proved"
+      note: "Mechanically checked in Lean 4 via Comparator."
+    - source: "Negative Resolution of Casares-Ohlmann Question 2 Under Uniform Chromatic Memory"
+      lean: "CasaresOhlmann250205840Q2.not_casaresOhlmannQuestion2_of_co24"
+      module: "Challenge"
+      status: "proved"
+      note: "Mechanically checked in Lean 4 via Comparator."
+
+acknowledgements: "Built on Lean 4 and Mathlib."
