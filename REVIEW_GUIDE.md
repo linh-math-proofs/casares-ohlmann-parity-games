@@ -12,7 +12,7 @@ A single standalone specification file, [`Challenge.lean`](Challenge.lean), fixe
 
 | file | lines | SHA-256 |
 |---|---:|---|
-| [`Challenge.lean`](Challenge.lean) | 74 | `966a578a1467cb2e89a24455e78bc088b9b63ff21b114a85b0af5b6082668697` |
+| [`Challenge.lean`](Challenge.lean) | 78 | `b8247e10435c3c9b68e81172405ce6aaf93cc7be9173ca2d95525d9386839693` |
 | [`comparator.json`](comparator.json) | 14 | `3304da3b985cc0894cd6ad0e8c8d5bc2aa5580df89f6eb6dce12c185db371d72` |
 
 **Comparator verification contract (`comparator.json`):**
@@ -23,7 +23,11 @@ A single standalone specification file, [`Challenge.lean`](Challenge.lean), fixe
 ### Verbatim `Challenge.lean`
 
 ```lean
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! # Asymmetric 1-to-2-Player Lift for Chromatic Memory (`arXiv:2502.05840v4`, Sec. 5, Q2)
 Casares & Ohlmann (`arXiv:2502.05840v4` Q2; `arXiv:2401.15384` Thm. 3.3) & Vandenhove (2023, Conj. 9.1.2(1)). -/
@@ -125,12 +129,12 @@ end CasaresOhlmann250205840Q2
 
 Challenge.lean defines deterministic min-parity automata, ω-regular objectives, finite chromatic memory structures, finite ε-free arenas, ε-arenas, CO24PositionalLift, VandenhoveConj912, and CasaresOhlmannQuestion2. Solution.lean proves both target theorems in two parts: Part A adjoins a priority-0 reset colour # to m_0, lifts one-player M-sufficiency to W_#, constructs the finite cycle-profile and terminal-acceptance alphabet Λ_m with Ramsey-free ultimately periodic witnesses, and proves one-player positionality of V_m^{q*} (yielding two-player positionality via CO24PositionalLift); Part B builds the excursion-contraction macro-game on M-typed subarenas and prunes Eve's choices one memory state at a time to obtain a positional winning strategy on G x M.
 
-Total Lean source: **2 modules** (**4,383 lines**).
+Total Lean source: **2 modules** (**4,391 lines**).
 
 | module | lines | key declarations / role |
 |---|---:|---|
-| [`Challenge.lean`](Challenge.lean) | 74 | Asymmetric 1-to-2-Player Lift for Chromatic Memory (`arXiv:2502.05840v4`, Sec. 5, Q2) — `DetParityAut` (L8), `DetParityAut.run` (L12), `DetParityAut.Accepts` (L15), `IsOmegaRegular` (L18), `ChromaticMem` (L21), `ChromaticMem.run` (L24), +12 more |
-| [`Solution.lean`](Solution.lean) | 4309 | Asymmetric 1-to-2-Player Lift for Chromatic Memory (`arXiv:2502.05840v4`, Sec. 5, Q2) — `DetParityAut` (L8), `DetParityAut.run` (L12), `DetParityAut.Accepts` (L15), `IsOmegaRegular` (L18), `ChromaticMem` (L21), `ChromaticMem.run` (L24), +185 more |
+| [`Challenge.lean`](Challenge.lean) | 78 | Asymmetric 1-to-2-Player Lift for Chromatic Memory (`arXiv:2502.05840v4`, Sec. 5, Q2) — `DetParityAut` (L12), `DetParityAut.run` (L16), `DetParityAut.Accepts` (L19), `IsOmegaRegular` (L22), `ChromaticMem` (L25), `ChromaticMem.run` (L28), +12 more |
+| [`Solution.lean`](Solution.lean) | 4313 | Asymmetric 1-to-2-Player Lift for Chromatic Memory (`arXiv:2502.05840v4`, Sec. 5, Q2) — `DetParityAut` (L12), `DetParityAut.run` (L16), `DetParityAut.Accepts` (L19), `IsOmegaRegular` (L22), `ChromaticMem` (L25), `ChromaticMem.run` (L28), +185 more |
 
 ## 4. Verification checks and anti-cheating scan
 

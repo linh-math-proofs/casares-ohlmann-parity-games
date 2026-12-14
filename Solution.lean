@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! # Asymmetric 1-to-2-Player Lift for Chromatic Memory (`arXiv:2502.05840v4`, Sec. 5, Q2)
 Casares & Ohlmann (`arXiv:2502.05840v4` Q2; `arXiv:2401.15384` Thm. 3.3) & Vandenhove (2023, Conj. 9.1.2(1)). -/
